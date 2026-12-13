@@ -1,0 +1,128 @@
+name: course2md
+base: core26
+version: '3.0.3'
+title: Course2MD
+icon: snap/gui/course2md.png
+summary: Turn video courses into illustrated Markdown notes
+description: |
+  Turn local videos or online lectures into Markdown notes with slide images
+  and transcripts. Use existing subtitles, download a local speech model, or
+  configure a cloud speech service.
+
+  Launch the desktop app with course2md or use course2md.cli in a terminal.
+  To use the desktop keyring for saved service credentials, run this command.
+
+     sudo snap connect course2md:password-manager-service
+license: MIT
+grade: stable
+confinement: strict
+website: https://vibewatching.xyz/
+source-code:
+  - https://github.com/mizorewww/course2md
+  - https://github.com/sidalit/course2md-snap
+issues:
+  - https://github.com/mizorewww/course2md/issues
+  - https://github.com/sidalit/course2md-snap/issues
+contact: https://github.com/sidalit/course2md-snap/issues
+
+platforms:
+  amd64:
+
+layout:
+  /usr/share/nodejs:
+    bind: $SNAP/usr/share/nodejs
+
+apps:
+  course2md:
+    command: bin/course2md-desktop
+    extensions: [gnome]
+    plugs:
+      - home
+      - network
+      - network-bind
+      - password-manager-service
+      - removable-media
+  cli:
+    command: bin/course2md
+    extensions: [gnome]
+    plugs:
+      - home
+      - network
+      - network-bind
+      - removable-media
+
+parts:
+  course2md:
+    plugin: rust
+    source: https://github.com/mizorewww/course2md.git
+    source-tag: v$SNAPCRAFT_PROJECT_VERSION
+    source-depth: 1
+    build-packages:
+      - build-essential
+      - libfontconfig-dev
+      - libvulkan-dev
+      - libwayland-dev
+      - libx11-xcb-dev
+      - libxkbcommon-x11-dev
+      - perl
+    stage-packages:
+      - libxkbcommon-x11-0
+    override-build: |
+      cargo build --locked --release --jobs "$CRAFT_PARALLEL_BUILD_COUNT" \
+        -p course2md -p course2md-desktop
+      install -Dm755 -t "$CRAFT_PART_INSTALL/bin" \
+        target/release/course2md target/release/course2md-desktop
+      install -Dm644 LICENSE "$CRAFT_PART_INSTALL/usr/share/doc/course2md/LICENSE"
+      install -Dm644 desktop/assets/material/LICENSE \
+        "$CRAFT_PART_INSTALL/usr/share/doc/course2md/LICENSE-material"
+
+  ffmpeg:
+    plugin: nil
+    source: https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz
+    source-checksum: sha256/8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e
+    build-packages:
+      - build-essential
+      - libdav1d-dev
+      - libgnutls28-dev
+      - nasm
+      - pkg-config
+      - zlib1g-dev
+    stage-packages:
+      - libdav1d7
+    override-build: |
+      ./configure --disable-autodetect --disable-shared --enable-static \
+        --disable-debug --disable-doc --disable-ffplay \
+        --enable-libdav1d --enable-zlib --enable-gnutls \
+        --disable-indevs --enable-indev=lavfi --disable-outdevs
+      make -j"$CRAFT_PARALLEL_BUILD_COUNT" ffmpeg ffprobe
+      install -Dm755 -t "$CRAFT_PART_INSTALL/bin" ffmpeg ffprobe
+      install -Dm644 COPYING.LGPLv2.1 "$CRAFT_PART_INSTALL/usr/share/doc/ffmpeg/COPYING.LGPLv2.1"
+
+  yt-dlp:
+    plugin: nil
+    source: https://github.com/yt-dlp/yt-dlp/releases/download/2026.08.19/yt-dlp_linux.zip
+    source-checksum: sha256/32e72032766bef9199d99d15beb69fd52e46df8f8b06f0d8745db59e04d339e9
+    override-build: |
+      install -Dm755 yt-dlp_linux "$CRAFT_PART_INSTALL/bin/yt-dlp/yt-dlp"
+      cp -a _internal "$CRAFT_PART_INSTALL/bin/yt-dlp/"
+
+  nodejs:
+    plugin: nil
+    stage-packages:
+      - nodejs
+    prime:
+      - -usr/bin/corepack
+      - -usr/share/doc/node-corepack
+      - -usr/share/man/man1/corepack.1.gz
+      - -usr/share/nodejs/corepack
+
+  llama-server:
+    plugin: nil
+    source: https://github.com/ggml-org/llama.cpp/releases/download/b11925/llama-b11925-bin-ubuntu-vulkan-x64.tar.gz
+    source-checksum: sha256/fd88a932b46ec418e9eff979c35ba3cbbb87f8b6ad308f2d02f095ee141d1b73
+    override-build: |
+      dest="$CRAFT_PART_INSTALL/bin/llama.cpp"
+      install -Dm755 llama-server "$dest/llama-server"
+      cp -a libllama-server-impl.so libllama-common.so* libllama.so* libmtmd.so* \
+        libggml.so* libggml-base.so* libggml-cpu-*.so libggml-vulkan.so "$dest/"
+      install -Dm644 LICENSE "$CRAFT_PART_INSTALL/usr/share/doc/llama.cpp/LICENSE"

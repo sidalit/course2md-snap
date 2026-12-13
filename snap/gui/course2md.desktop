@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Course2MD
+Comment=Turn video courses into illustrated Markdown notes
+Exec=course2md
+Icon=${SNAP}/meta/gui/course2md.png
+Terminal=false
+Categories=Education;
+StartupWMClass=course2md
