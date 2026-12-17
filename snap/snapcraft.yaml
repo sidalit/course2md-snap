@@ -57,6 +57,7 @@ parts:
     source: https://github.com/mizorewww/course2md.git
     source-tag: v$SNAPCRAFT_PROJECT_VERSION
     source-depth: 1
+    rust-channel: stable
     build-packages:
       - build-essential
       - libfontconfig-dev
