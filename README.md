@@ -12,7 +12,7 @@
 [![Maintainer: sidaliteir](https://img.shields.io/badge/Maintainer-sidaliteir-2C8C3C?logo=snapcraft&logoColor=white)](https://snapcraft.io/publisher/sidaliteir)
 ![Architecture: amd64](https://img.shields.io/badge/Architecture-amd64-2C8C3C?logo=linux&logoColor=white)
 
-[Getting Started](#getting-started) · [Limitations](#limitations) · [Build](#build) · [Support](#support) · [License](#license)
+[Getting Started](#getting-started) · [Configure](#configure) · [Limitations](#limitations) · [Build](#build) · [Support](#support) · [License](#license)
 
 Unofficial snap packaging for [Course2MD](https://github.com/mizorewww/course2md), a tool for turning lectures into notes with screenshots and transcripts.
 
@@ -31,6 +31,10 @@ sudo snap install course2md --beta
 Open Course2MD from the application menu or run `course2md.cli --help` for the command line. Set up speech recognition in the app. Local models download on demand and are kept across refreshes under `~/snap/course2md/common/.cache/course2md/models/`.
 
 To save service credentials in the desktop keyring, run `sudo snap connect course2md:password-manager-service`. For files on removable drives, run `sudo snap connect course2md:removable-media`.
+
+## Configure
+
+There are no `snap set` options.
 
 ## Limitations
 
