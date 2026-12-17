@@ -48,8 +48,8 @@ snapcraft pack
 
 ## Support
 
-- Report a [snap packaging issue](https://github.com/sidalit/course2md-snap/issues).
-- Report a [Course2MD issue upstream](https://github.com/mizorewww/course2md/issues).
+- **Installation or snap issues:** [open a packaging issue](https://github.com/sidalit/course2md-snap/issues).
+- **Application bugs:** [report them upstream](https://github.com/mizorewww/course2md/issues).
 
 ## License
 
