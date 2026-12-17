@@ -53,4 +53,4 @@ snapcraft pack
 
 ## License
 
-The snap packaging uses the [MIT license](LICENSE).
+Snap packaging: [MIT](https://github.com/sidalit/course2md-snap/blob/main/LICENSE).
