@@ -5,14 +5,29 @@ title: Course2MD
 icon: snap/gui/course2md.png
 summary: Turn video courses into illustrated Markdown notes
 description: |
-  Turn local videos or online lectures into Markdown notes with slide images
-  and transcripts. Use existing subtitles, download a local speech model, or
-  configure a cloud speech service.
+  Course2MD turns local videos and online lectures into Markdown notes with
+  slide images and transcripts. It can use existing subtitles, a local speech
+  model or a cloud speech service.
 
-  Launch the desktop app with course2md or use course2md.cli in a terminal.
-  To use the desktop keyring for saved service credentials, run this command.
+  **Getting started**
+
+  Open Course2MD from your application menu and set up speech recognition in
+  the settings. To convert a video from a terminal:
+
+     course2md.cli ~/Videos/lecture.mp4
+     course2md.cli ~/Videos/lecture.mp4 -o ~/Documents/notes
+
+  **Access**
+
+  Course2MD can open files in your home directory. To save service
+  credentials in your desktop keyring, run:
 
      sudo snap connect course2md:password-manager-service
+
+  To also open files on USB drives and other removable media (/media, /mnt),
+  run:
+
+     sudo snap connect course2md:removable-media
 license: MIT
 grade: stable
 confinement: strict
