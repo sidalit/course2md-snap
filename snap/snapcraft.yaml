@@ -19,15 +19,10 @@ description: |
 
   **Access**
 
-  Course2MD can open files in your home directory. To save service
-  credentials in your desktop keyring, run:
+  Course2MD can open files in your home directory. To save service credentials
+  in your desktop keyring, run:
 
      sudo snap connect course2md:password-manager-service
-
-  To also open files on USB drives and other removable media (/media, /mnt),
-  run:
-
-     sudo snap connect course2md:removable-media
 license: MIT
 grade: stable
 confinement: strict
